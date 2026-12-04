@@ -227,3 +227,56 @@ body.capy-chill .sticker-chill .sticker-symbol{animation:capy-bob 2s ease-in-out
 @media(max-width:760px){.hero-stickers{justify-content:center;gap:18px;margin:20px 0 26px}.meme-sticker{font-size:12px;padding:9px 12px}.meme-sticker>span:last-child{max-width:90px}.sticker-symbol{font-size:22px}.hero-stickers .sticker-wrap{max-width:calc(50% - 9px)}.collection-sticker{margin-top:24px}.product-name{font-size:19px}.product-meta{font-size:11px}.sticker-reply{font-size:12px}.footer-sticker{margin-bottom:28px}}
 @media(prefers-reduced-motion:reduce){.sticker-confetti{display:none}.meme-sticker,.sticker-symbol{animation:none!important;transition:none!important}.coffee-steam{animation:none;opacity:.6}}
 @media(max-width:760px){.hero-stickers .sticker-67 .meme-sticker{min-width:110px;justify-content:center}.hero-stickers .sticker-67 .meme-sticker>span:last-child{display:none}}
+
+/* Hidden, temporary scene changes. Ordinary browsing stays unchanged. */
+.hero-stickers{justify-content:space-between;gap:64px;padding:12px 28px;margin-bottom:30px;align-items:center}
+.hero-stickers .sticker-wrap{flex:none;max-width:240px}
+.sticker-symbol{flex-shrink:0}
+.secret-atmosphere{position:fixed;inset:0;z-index:25;pointer-events:none;overflow:hidden}
+.secret-atmosphere>span{position:absolute;animation:secret-drift 9s ease-in-out infinite alternate;color:#90e0ef}
+.secret-controls{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:150;display:flex;gap:18px;align-items:center;max-width:calc(100vw - 24px);padding:12px 16px;background:#03045e;color:#fff;border:2px solid #caf0f8;border-radius:18px;box-shadow:0 8px 30px #03045e33;font-size:14px}
+.secret-controls button{display:flex;align-items:center;gap:6px;min-height:44px;border:1px solid #90e0ef;border-radius:12px;padding:8px 12px;color:#fff;white-space:nowrap}
+body.secret-rainbow{background-color:#e3f5ff;background-image:linear-gradient(125deg,#d9f3ff,#eee2ff,#ffe3ec,#def8ef);background-size:300% 300%;animation:secret-spectrum 16s ease infinite}
+.secret-rainbow .scroll-progress>div{background:linear-gradient(90deg,#0077b6,#965cff,#ed79aa,#00b4d8);transform:scaleX(1)!important;height:6px}
+.secret-rainbow .product-image,.secret-rainbow .shop-intro{border:3px solid transparent;background:linear-gradient(#edfaff,#edfaff) padding-box,linear-gradient(120deg,#00b4d8,#ac8aff,#f49ec1) border-box!important}
+.secret-rainbow .collection-title h2{color:#654b9c}
+body.secret-space{background:#07152e radial-gradient(circle,#90e0ef77 1px,transparent 2px) 0 0/65px 65px;color:#caf0f8}
+.secret-space .header,.secret-space .footer,.secret-space .product-name,.secret-space .collection-title h2,.secret-space .product-meta{color:#caf0f8}
+.secret-space .shop-intro,.secret-space .collection-title>span,.secret-space .collection-nav,.secret-space .filter-fields{color:#03045e}
+.secret-space .product-image{box-shadow:0 0 28px #00b4d844;animation:secret-float 7s ease-in-out infinite}
+.secret-space .product-card:nth-child(2n) .product-image{animation-delay:-3s}
+body.secret-retro{background:#caf0f8 repeating-linear-gradient(0deg,transparent 0 3px,#0077b612 3px 4px)}
+.secret-retro h1,.secret-retro h2,.secret-retro .product-name,.secret-retro .logo{font-family:'Courier New',monospace;letter-spacing:-.04em}
+.secret-retro .product-image,.secret-retro .shop-intro,.secret-retro button,.secret-retro .collection-nav a{border-radius:0!important;border:2px solid #03045e;box-shadow:5px 5px 0 #0077b6}
+.secret-retro .shop-intro h1:after{content:' _';animation:secret-cursor 1.5s steps(2,end) 5}
+body.secret-blueprint{background-color:#114578;background-image:linear-gradient(#caf0f81c 1px,transparent 1px),linear-gradient(90deg,#caf0f81c 1px,transparent 1px);background-size:24px 24px;color:#eafaff}
+.secret-blueprint .product-image,.secret-blueprint .shop-intro{border:2px dashed #caf0f8;border-radius:0;box-shadow:8px 8px 0 #00b4d833}
+.secret-blueprint .product-name,.secret-blueprint .product-meta,.secret-blueprint .collection-title h2,.secret-blueprint .footer{color:#eafaff}
+.secret-blueprint .collection-title>span,.secret-blueprint .shop-intro,.secret-blueprint .collection-nav,.secret-blueprint .filter-fields{color:#03045e}
+.secret-blueprint .design-mockup{background:#cce8f3}.secret-blueprint .product-image:after{content:'+';position:absolute;bottom:12px;left:12px;color:#0077b6;font:26px monospace;pointer-events:none}
+body.secret-spa{background:#c8e8ef radial-gradient(ellipse at 50% 100%,#8dcbd9,transparent 75%)}
+.secret-spa .product-image{border-radius:48px 48px 28px 28px;box-shadow:0 12px 28px #0077b61c}
+.atmosphere-spa{background:linear-gradient(0deg,#efffff88,transparent 40%)}
+.atmosphere-spa>span{width:45px;height:45px;border-radius:50%;border:1px solid #fff9;background:#fff2;animation:secret-bubbles 12s linear infinite}
+body.secret-cats{background-color:#dcf4fa;background-image:radial-gradient(#0077b62c 3px,transparent 4px);background-size:44px 44px}
+.atmosphere-cats>span{color:#0077b6;opacity:.5;filter:drop-shadow(2px 3px 0 white)}
+.secret-cats .product-image{border-radius:45px 45px 18px 18px;box-shadow:0 6px 0 #0077b622}
+.secret-cats .collection-title h2:after{content:'ฅ^•ﻌ•^ฅ';font-size:20px;letter-spacing:0}
+body.secret-chaos{background-color:#c4eff6;background-image:repeating-linear-gradient(135deg,#90e0ef44 0 30px,transparent 30px 60px)}
+.secret-chaos .product-card:nth-child(odd) .product-image{transform:rotate(-3deg)}
+.secret-chaos .product-card:nth-child(even) .product-image{transform:rotate(3deg)}
+.secret-chaos .collection-title h2{letter-spacing:.08em;transform:rotate(-2deg)}
+.atmosphere-chaos>span{font-family:var(--font-heading);font-weight:800;font-size:70px;opacity:.16;color:#0077b6}
+@keyframes secret-drift{to{transform:translate(15px,-35px) rotate(15deg)}}
+@keyframes secret-float{50%{transform:translateY(-10px) rotate(1deg)}}
+@keyframes secret-bubbles{from{transform:translateY(80vh);opacity:0}20%{opacity:.8}to{transform:translateY(-100vh);opacity:0}}
+@keyframes secret-spectrum{50%{background-position:100% 100%}}
+@keyframes secret-cursor{50%{opacity:.5}}
+@media(max-width:760px){.hero-stickers{gap:40px;padding:12px 4px;justify-content:space-between;flex-wrap:wrap}.hero-stickers .sticker-wrap{max-width:170px}.hero-stickers .sticker-67{margin-left:auto}.hero-stickers .sticker-67 .meme-sticker{min-width:100px}.secret-controls{bottom:12px;padding:8px 12px;gap:10px;font-size:12px}.secret-controls button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){body[class*="secret-"]{animation:none!important}.secret-atmosphere>span,.secret-space .product-image,.secret-retro .shop-intro h1:after{animation:none!important}.atmosphere-spa>span{opacity:.35}.secret-chaos .product-image{transform:none!important}}
+.secret-space .product-meta>span:last-child,.secret-blueprint .product-meta>span:last-child{color:#caf0f8}
+body[class*="secret-"] .overlay,body[class*="secret-"] .favorite,body[class*="secret-"] .quick-add{color:var(--ink)}
+.secret-space .search-row,.secret-blueprint .search-row{background:#effaff;color:#03045e;border-radius:12px;padding:12px}
+.secret-space .results-line,.secret-blueprint .results-line{color:#caf0f8}
+.atmosphere-space>span{opacity:.65}
+@media(min-width:360px) and (max-width:760px){.hero-stickers{display:grid;grid-template-columns:minmax(0,170px) 110px;justify-content:space-between;gap:32px}.hero-stickers .sticker-wrap{max-width:100%;min-width:0}.hero-stickers .sticker-67 .meme-sticker{width:110px}.hero-stickers .sticker-67{margin:0}}
