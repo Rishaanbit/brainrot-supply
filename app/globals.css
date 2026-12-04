@@ -171,3 +171,14 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-
 
 /* A little extra contrast behind the white Capybara tee. */
 .design-mockup.mockup-16{background:#cde7ee}
+
+/* Airy graph-paper texture, with a dot at every third intersection. */
+body{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle,#0077b62e 1.3px,transparent 1.8px),
+    linear-gradient(#0077b610 1px,transparent 1px),
+    linear-gradient(90deg,#0077b610 1px,transparent 1px);
+  background-size:96px 96px,32px 32px,32px 32px;
+  background-position:16px 16px,16px 16px,16px 16px;
+}
