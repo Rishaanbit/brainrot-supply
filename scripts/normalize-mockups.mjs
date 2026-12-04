@@ -24,3 +24,5 @@ for(const name of [...originals,...newer.map(n=>n+'.webp')]){
  await sharp({create:{width:1000,height:1000,channels:4,background:{r:0,g:0,b:0,alpha:0}}}).composite([{input:subject,left:Math.round((1000-m.width)/2),top:Math.round((1000-m.height)/2)}]).webp({lossless:true}).toFile(`${dir}/normalized/${name === "error-404-mug.webp" ? "error-404-mug-refined.webp" : name}`);
  console.log(name);
 }
+// Keep the refined Capybara edge treatment when rebuilding the whole catalog.
+await import('./refine-capybara.mjs');

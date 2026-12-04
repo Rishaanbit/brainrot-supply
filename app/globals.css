@@ -182,3 +182,48 @@ body{
   background-size:96px 96px,32px 32px,32px 32px;
   background-position:16px 16px,16px 16px,16px 16px;
 }
+
+/* Soft studio backdrops and crisp, tactile details. */
+.shop,.header,.footer{max-width:1600px;margin-inline:auto}
+.shop .shop-intro{box-shadow:0 12px 36px #0077b60c;border-color:#0077b62b}
+.design-mockup{background:radial-gradient(ellipse at 50% 35%,#f5fcff 0%,#e5f4f9 70%,#d9edf4 100%)}
+.design-mockup.mockup-16{background:radial-gradient(ellipse at 50% 34%,#d0e8ef 0%,#acd1df 75%,#9cc4d4 100%)}
+.design-mockup img{filter:drop-shadow(0 8px 7px #03045e13)}
+.product-image{box-shadow:0 5px 15px #0077b609}
+.product-meta{font-size:12px;line-height:1.6;gap:12px}
+.product-name{font-size:20px;line-height:1.4;text-align:left}
+.favorite,.quick-add{min-width:42px;min-height:42px;display:grid;place-items:center}
+.hero-stickers{display:flex;justify-content:flex-end;gap:26px;flex-wrap:wrap;margin:6px 6px 26px}
+.sticker-wrap{position:relative;display:flex;flex-direction:column;align-items:center;max-width:240px;isolation:isolate}
+.meme-sticker{display:flex;align-items:center;gap:10px;padding:10px 16px;border:4px solid #fff;border-radius:22px;background:#e9faff;color:#03045e;box-shadow:0 0 0 1px #0077b628,2px 5px 0 #0077b617;transform:rotate(-4deg);font-weight:700;font-size:13px;min-height:60px;transition:transform .25s,box-shadow .25s}
+.meme-sticker>span:last-child{max-width:120px;text-align:left;line-height:1.3}
+.sticker-symbol{position:relative;display:grid;place-items:center;min-width:34px;font-family:var(--font-heading);font-size:25px}
+.sticker-67 .meme-sticker{background:#90e0ef;transform:rotate(5deg);border-radius:40% 30% 35% 30%}
+.sticker-67 b{display:block;white-space:nowrap;font-size:30px;transition:transform .3s}
+.seesaw-left{transform:rotate(-16deg)}.seesaw-right{transform:rotate(16deg)}
+.sticker-chill .meme-sticker{background:#c9eaf0;border-radius:40px;transform:rotate(-3deg)}
+.sticker-delulu .meme-sticker{background:#03045e;color:#caf0f8;transform:rotate(4deg)}
+.sticker-delulu .sticker-symbol{font-size:20px}.mirror-word{display:block;transform:scaleX(-1)}
+.sticker-coffee .meme-sticker{background:#f0fbff;transform:rotate(-5deg)}
+.sticker-404 .meme-sticker{background:#90e0ef;border-radius:12px;transform:rotate(3deg)}
+.sticker-egg .meme-sticker{background:#effaff;border-radius:50%;padding:20px;transform:rotate(-8deg)}
+.sticker-reply{display:block;font-size:13px;line-height:1.5;text-align:center;max-width:230px;margin-top:14px;color:var(--ink)}
+.sticker-reply:empty{display:none}
+.sticker-discovered .sticker-reply{background:#f4fcff;border:1px solid #0077b62b;border-radius:14px;padding:10px 14px}
+.sticker-cat.sticker-discovered .sticker-symbol{animation:face-wiggle .5s ease-out}
+.coffee-steam{position:absolute;top:-18px;left:10px;font-size:24px;color:#0077b6;animation:steam-rise 1.8s ease-out both}
+.collection-sticker{display:flex;justify-content:flex-end;margin:30px 8px 0}
+.footer-sticker{display:flex;justify-content:center;margin-bottom:42px}
+body.capy-chill{background-color:#d8eff4;background-image:radial-gradient(ellipse at 50% 0,#f5fcff,transparent 75%)}
+body.capy-chill .sticker-chill .sticker-symbol{animation:capy-bob 2s ease-in-out 3}
+.sticker-confetti{position:absolute;left:50%;top:30%;pointer-events:none;z-index:2}
+.sticker-confetti i{position:absolute;width:8px;height:12px;border-radius:2px;background:#00b4d8;animation:sticker-pop 1s var(--delay) ease-out both}
+.sticker-confetti i:nth-child(3n){background:#03045e}.sticker-confetti i:nth-child(3n+1){background:#90e0ef}
+@keyframes steam-rise{from{opacity:.8;transform:translateY(8px)}to{opacity:0;transform:translateY(-20px)}}
+@keyframes capy-bob{50%{transform:translateY(-4px)}}
+@keyframes sticker-pop{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@media(hover:hover) and (pointer:fine){.meme-sticker:hover{transform:translateY(-4px) rotate(0);box-shadow:0 0 0 1px #0077b640,3px 8px 0 #0077b61a}}
+.meme-sticker:active{transform:scale(.96)}
+@media(max-width:760px){.hero-stickers{justify-content:center;gap:18px;margin:20px 0 26px}.meme-sticker{font-size:12px;padding:9px 12px}.meme-sticker>span:last-child{max-width:90px}.sticker-symbol{font-size:22px}.hero-stickers .sticker-wrap{max-width:calc(50% - 9px)}.collection-sticker{margin-top:24px}.product-name{font-size:19px}.product-meta{font-size:11px}.sticker-reply{font-size:12px}.footer-sticker{margin-bottom:28px}}
+@media(prefers-reduced-motion:reduce){.sticker-confetti{display:none}.meme-sticker,.sticker-symbol{animation:none!important;transition:none!important}.coffee-steam{animation:none;opacity:.6}}
+@media(max-width:760px){.hero-stickers .sticker-67 .meme-sticker{min-width:110px;justify-content:center}.hero-stickers .sticker-67 .meme-sticker>span:last-child{display:none}}
