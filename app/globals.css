@@ -280,3 +280,28 @@ body[class*="secret-"] .overlay,body[class*="secret-"] .favorite,body[class*="se
 .secret-space .results-line,.secret-blueprint .results-line{color:#caf0f8}
 .atmosphere-space>span{opacity:.65}
 @media(min-width:360px) and (max-width:760px){.hero-stickers{display:grid;grid-template-columns:minmax(0,170px) 110px;justify-content:space-between;gap:32px}.hero-stickers .sticker-wrap{max-width:100%;min-width:0}.hero-stickers .sticker-67 .meme-sticker{width:110px}.hero-stickers .sticker-67{margin:0}}
+
+/* First taps are small jokes; five quick taps still unlock a hidden theme. */
+.tap-reply{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);width:max-content;max-width:210px;background:#effbff;border:1px solid #0077b633;color:#03045e;border-radius:12px;padding:7px 10px;font-size:12px;line-height:1.4;text-align:center;z-index:3;pointer-events:none;box-shadow:0 3px 10px #03045e0a}
+.tap-reply:empty{display:none}
+.hero-stickers{margin-bottom:64px}.collection-sticker{margin-bottom:38px}.footer-sticker{margin-bottom:72px}
+.reaction-1 .sticker-symbol,.reaction-2 .sticker-symbol{animation:face-wiggle .4s ease-out}
+.sticker-chill.reaction-2 .sticker-symbol{animation:capy-bob .8s ease-in-out}
+/* Phrase-only surprises: separate from the seven sticker themes. */
+.secret-roll .product-image,.secret-roll .shop-comic-art{animation:merch-roll 1.3s cubic-bezier(.45,0,.2,1) both}
+.secret-roll .product-card:nth-child(2n) .product-image{animation-delay:.12s}
+.secret-mirror .stock-photo img,.secret-mirror .shop-comic-art{transform:scaleX(-1)!important}
+.secret-tiny .stock-photo img{transform:scale(.45)!important;transition:transform .7s}
+.secret-zoom .shop-doodle{overflow:hidden}.secret-zoom .shop-comic-art{transform:scale(1.6);transform-origin:46% 55%;transition:transform .6s}
+.atmosphere-party>span{color:#0077b6;font-size:30px;animation:secret-fall 5s linear infinite}
+.atmosphere-party>span:nth-child(3n){color:#d96d9d}.atmosphere-party>span:nth-child(3n+1){color:#875dc7}
+.atmosphere-snow>span{color:#fff;font-size:26px;filter:drop-shadow(0 1px 1px #0077b6);animation:secret-fall 10s linear infinite}
+.secret-snow .product-image{border-top:5px solid white;box-shadow:0 -6px 14px #fff9}
+.secret-comic .product-image{border:3px solid #03045e;box-shadow:7px 7px 0 #03045e;border-radius:4px}
+.secret-comic .product-meta{margin-top:10px}.secret-comic .product-name{font-style:italic;text-transform:uppercase}
+.secret-comic .shop-intro{border:3px solid #03045e;border-radius:4px;box-shadow:7px 7px 0 #03045e}
+.secret-comic .collection-title h2:after{content:'POW!';font-weight:800;background:#90e0ef;border:2px solid #03045e;padding:4px 8px;transform:rotate(-8deg)}
+@keyframes merch-roll{from{transform:rotate(0) scale(.85)}to{transform:rotate(360deg) scale(1)}}
+@keyframes secret-fall{from{transform:translate(0,-110vh) rotate(0)}to{transform:translate(30px,110vh) rotate(220deg)}}
+@media(max-width:760px){.tap-reply{max-width:150px}.hero-stickers{margin-bottom:72px}.secret-comic .collection-title h2:after{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.reaction-1 .sticker-symbol,.reaction-2 .sticker-symbol,.secret-roll .product-image,.secret-roll .shop-comic-art{animation:none!important}.secret-roll .product-image{outline:3px dashed #0077b6;outline-offset:3px}.secret-tiny .stock-photo img,.secret-zoom .shop-comic-art{transition:none!important}}

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Cat, Sparkles, X } from "lucide-react";
 
-export const secretCodes = {
+const stickerThemes = {
   awesome: {id:"rainbow",name:"Awesome mode"},
   "zero gravity": {id:"space",name:"Zero gravity"},
   "1999": {id:"retro",name:"Welcome to 1999"},
@@ -11,7 +11,21 @@ export const secretCodes = {
   "cat takeover": {id:"cats",name:"The cats run this shop now"},
   "six seven": {id:"chaos",name:"Brainrot level: 67"},
 } as const;
-export type SecretCode = keyof typeof secretCodes;
+export type StickerTheme = keyof typeof stickerThemes;
+export const secretCodes = {
+  "do a barrel roll": {id:"roll",name:"Laundry spin cycle"},
+  "mirror mirror": {id:"mirror",name:"Something looks backwards"},
+  "tiny merch": {id:"tiny",name:"Merch for ants"},
+  "big head mode": {id:"zoom",name:"The manager needs more screen time"},
+  "party time": {id:"party",name:"Absolutely no occasion required"},
+  "snow day": {id:"snow",name:"Forecast: extremely online"},
+  "comic relief": {id:"comic",name:"Meanwhile, in the merch universe…"},
+} as const;
+const modes = {...stickerThemes,...secretCodes};
+type ModeKey = keyof typeof modes;
+export function revealStickerTheme(theme:StickerTheme){
+  window.dispatchEvent(new CustomEvent("brainrot-secret",{detail:theme}));
+}
 export function revealSecret(code:string) {
   const normalized = code.trim().toLowerCase().replace(/\s+/g," ");
   if (!Object.hasOwn(secretCodes,normalized)) return false;
@@ -19,12 +33,12 @@ export function revealSecret(code:string) {
   return true;
 }
 export default function SecretModes() {
-  const [active,setActive]=useState<{code:SecretCode;run:number}|null>(null);
+  const [active,setActive]=useState<{code:ModeKey;run:number}|null>(null);
   useEffect(()=>{
     let buffer="",lastKey=0;
     const reveal=(event:Event)=>{
       const code=(event as CustomEvent).detail;
-      if (typeof code === "string" && Object.hasOwn(secretCodes,code)) setActive({code:code as SecretCode,run:Date.now()});
+      if (typeof code === "string" && Object.hasOwn(modes,code)) setActive({code:code as ModeKey,run:Date.now()});
     };
     const keys=(event:KeyboardEvent)=>{
       if(event.key==="Escape"){setActive(null);buffer="";return;}
@@ -40,17 +54,17 @@ export default function SecretModes() {
   },[]);
   useEffect(()=>{
     if(!active)return;
-    const name=`secret-${secretCodes[active.code].id}`;
+    const name=`secret-${modes[active.code].id}`;
     document.body.classList.add(name);
     const timer=setTimeout(()=>setActive(null),30000);
     return ()=>{document.body.classList.remove(name);clearTimeout(timer);};
   },[active]);
   if(!active)return null;
-  const mode=secretCodes[active.code];
+  const mode=modes[active.code];
   return <>
     <div className={`secret-atmosphere atmosphere-${mode.id}`} aria-hidden="true" key={active.run}>
       {Array.from({length:18},(_,i)=><span key={i} style={{left:`${(i*37)%100}%`,top:`${(i*23)%96}%`,animationDelay:`-${i*.7}s`,animationDuration:`${7+i%5}s`}}>
-        {mode.id==="cats"?<Cat size={36+i%3*14}/>:mode.id==="space"?<Sparkles size={18+i%3*8}/>:mode.id==="chaos"?(i%2?"7":"6"):null}
+        {mode.id==="cats"?<Cat size={36+i%3*14}/>:mode.id==="space"?<Sparkles size={18+i%3*8}/>:mode.id==="chaos"?(i%2?"7":"6"):mode.id==="snow"?"✳":mode.id==="party"?["✦","●","▰"][i%3]:null}
       </span>)}
     </div>
     <div className="secret-controls"><span role="status">{mode.name}</span><button onClick={()=>setActive(null)} aria-label="Reset secret effect"><X size={18}/>Back to normal</button></div>
