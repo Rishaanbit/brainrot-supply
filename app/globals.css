@@ -292,7 +292,6 @@ body[class*="secret-"] .overlay,body[class*="secret-"] .favorite,body[class*="se
 .secret-roll .product-card:nth-child(2n) .product-image{animation-delay:.12s}
 .secret-mirror .stock-photo img,.secret-mirror .shop-comic-art{transform:scaleX(-1)!important}
 .secret-tiny .stock-photo img{transform:scale(.45)!important;transition:transform .7s}
-.secret-zoom .shop-doodle{overflow:hidden}.secret-zoom .shop-comic-art{transform:scale(1.6);transform-origin:46% 55%;transition:transform .6s}
 .atmosphere-party>span{color:#0077b6;font-size:30px;animation:secret-fall 5s linear infinite}
 .atmosphere-party>span:nth-child(3n){color:#d96d9d}.atmosphere-party>span:nth-child(3n+1){color:#875dc7}
 .atmosphere-snow>span{color:#fff;font-size:26px;filter:drop-shadow(0 1px 1px #0077b6);animation:secret-fall 10s linear infinite}
@@ -304,4 +303,4 @@ body[class*="secret-"] .overlay,body[class*="secret-"] .favorite,body[class*="se
 @keyframes merch-roll{from{transform:rotate(0) scale(.85)}to{transform:rotate(360deg) scale(1)}}
 @keyframes secret-fall{from{transform:translate(0,-110vh) rotate(0)}to{transform:translate(30px,110vh) rotate(220deg)}}
 @media(max-width:760px){.tap-reply{max-width:150px}.hero-stickers{margin-bottom:72px}.secret-comic .collection-title h2:after{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.reaction-1 .sticker-symbol,.reaction-2 .sticker-symbol,.secret-roll .product-image,.secret-roll .shop-comic-art{animation:none!important}.secret-roll .product-image{outline:3px dashed #0077b6;outline-offset:3px}.secret-tiny .stock-photo img,.secret-zoom .shop-comic-art{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.reaction-1 .sticker-symbol,.reaction-2 .sticker-symbol,.secret-roll .product-image,.secret-roll .shop-comic-art{animation:none!important}.secret-roll .product-image{outline:3px dashed #0077b6;outline-offset:3px}.secret-tiny .stock-photo img{transition:none!important}}

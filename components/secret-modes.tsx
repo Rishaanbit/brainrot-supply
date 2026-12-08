@@ -16,7 +16,6 @@ export const secretCodes = {
   "do a barrel roll": {id:"roll",name:"Laundry spin cycle"},
   "mirror mirror": {id:"mirror",name:"Something looks backwards"},
   "tiny merch": {id:"tiny",name:"Merch for ants"},
-  "big head mode": {id:"zoom",name:"The manager needs more screen time"},
   "party time": {id:"party",name:"Absolutely no occasion required"},
   "snow day": {id:"snow",name:"Forecast: extremely online"},
   "comic relief": {id:"comic",name:"Meanwhile, in the merch universe…"},
