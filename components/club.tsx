@@ -3,6 +3,7 @@ import {useState,useEffect,useRef,type ReactNode} from "react";
 import {Brain,ChartNoAxesCombined,Shirt,Landmark,LockKeyhole,X,Skull,ArrowUpRight,Link} from "lucide-react";
 import {asset,linkFor} from "../lib/asset";
 import {products,type Product} from "../lib/goods";
+import {secretCodes} from "./secret-modes";
 import "./club.css";
 
 function read<T,>(key:string,initial:T):T{try{return JSON.parse(localStorage.getItem(key)||"null")??initial}catch{return initial}}
@@ -10,11 +11,18 @@ function write(key:string,value:unknown){try{localStorage.setItem(key,JSON.strin
 export function useClub(){
  const [keys,setKeys]=useState<string[]>([]);
  useEffect(()=>{
-  const frame=requestAnimationFrame(()=>{setKeys(read("found",[]))});
-  const find=(e:Event)=>setKeys(old=>{
-   const found=Array.from(new Set([...old,(e as CustomEvent).detail]));
-   write("found",found);return found;
-  });
+  const qualifies=(code:unknown):code is string=>typeof code==="string" && Object.hasOwn(secretCodes,code);
+  const saved=read<unknown>("found",[]);
+  const found=new Set(Array.isArray(saved)?saved.filter(qualifies):[]);
+  const frame=requestAnimationFrame(()=>setKeys([...found]));
+  const find=(event:Event)=>{
+   const code=(event as CustomEvent<unknown>).detail;
+   if(!qualifies(code)||found.has(code))return;
+   found.add(code);
+   const progress=[...found];
+   write("found",progress);
+   setKeys(progress);
+  };
   window.addEventListener("brainrot-secret",find);
   return ()=>{cancelAnimationFrame(frame);window.removeEventListener("brainrot-secret",find)};
  },[]);
