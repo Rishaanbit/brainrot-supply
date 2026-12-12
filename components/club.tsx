@@ -24,8 +24,25 @@ type State=ReturnType<typeof useClub>;
 type Open=(p:Product)=>void;
 const get=(id:number)=>products.find(p=>p.id===id)!;
 function src(p:Product){return asset("images/mockups/normalized/"+encodeURIComponent(p.mockup.replace(/\.png$/,"-cutout.webp")))}
+// Use the catalog tee as the base and layer the night-shift print over the chest.
+export function AfterHours(){
+ return <svg className="after-hours" viewBox="0 0 1000 1000" role="img" aria-label="Black After Hours tee with gold lettering and a crescent moon">
+  <image href={src(get(1))} width="1000" height="1000"/>
+  <path fill="#000000" d="M304 325H695V646H304Z"/>
+  <g fill="#ffdc78" transform="translate(70 63) scale(.86)">
+   <path d="M510 259a49 49 0 1 0 44 68 48 48 0 0 1-44-68Z"/>
+   <path d="M543 268l5 15 15 5-15 5-5 15-5-15-15-5 15-5zM409 302l5 17 17 5-17 5-5 17-5-17-17-5 17-5zM597 311l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
+   <g textAnchor="middle" fontFamily="sans-serif" fontWeight="1000" letterSpacing="-6" transform="translate(500 470) skewX(-9) translate(-425 -470)" fontSize="118">
+    <text x="425" y="463" textLength="350" lengthAdjust="spacingAndGlyphs">AFTER</text>
+    <text x="425" y="558" textLength="390" lengthAdjust="spacingAndGlyphs">HOURS</text>
+   </g>
+   <text x="500" y="620" fontFamily="monospace" fontSize="39" fontWeight="bold" letterSpacing="4" textAnchor="middle">03:00 AM</text>
+   <path d="M318 603h54m256 0h54" stroke="#ffdc78" strokeWidth="5"/>
+  </g>
+ </svg>
+}
 export function Special({id}:{id:number}){
- return <div className={"special s"+id}>{id===18?<div className="mystery">?</div>:id===20?<div className="night">AFTER<br/>HOURS<br/><small>★ 03:00 AM ★</small></div>:(id===19?[12,13]:[14,16]).map(n=><img key={n} alt={get(n).name} src={src(get(n))}/>)}</div>
+ return <div className={"special s"+id}>{id===18?<div className="mystery">?</div>:(id===19?[12,13]:[14,16]).map(n=><img key={n} alt={get(n).name} src={src(get(n))}/>)}</div>
 }
 export function Share({label,hash}:{label:string,hash:string}){
  const [status,set]=useState("");
@@ -69,7 +86,7 @@ export function Club({club:c,open,save}:{club:State,open:Open,favorites:number[]
 }
 function Pick({id,open}:{id:number,open:Open}){
  const p=get(id);
- return <button className="pick" onClick={()=>open(p)}><span>{id>=18?<Special id={id}/>:<img alt="" src={src(p)}/>}</span><strong>{p.name}<small>{id>=18?p.meme:p.era} · ${p.price}</small></strong><ArrowUpRight/></button>
+ return <button className="pick" onClick={()=>open(p)}><span>{id===20?<AfterHours/>:id>=18?<Special id={id}/>:<img alt="" src={src(p)}/>}</span><strong>{p.name}<small>{id>=18?p.meme:p.era} · ${p.price}</small></strong><ArrowUpRight/></button>
 }
 const questions=[
  ["Your phone hits 1%. You…","Plug it in","Finish the video","Record its final moments"],
@@ -163,15 +180,15 @@ function Maker(){
  <label>Tee color<select value={color} onChange={e=>choose(e.target.value)}><option value="#101831">Midnight</option><option value="#ffffff">White</option><option value="#90e0ef">Sky</option></select></label>
  <button className="pill" onClick={()=>{const a=document.createElement("a");a.download="my-tee.png";a.href=ref.current!.toDataURL();a.click()}}>Download mockup ↓</button><p>Your photo stays on this device. Custom printing isn’t available.</p></div>
 }
-export function Viewer({p,children}:{p:Product,children:ReactNode}){
- const [angle,turn]=useState(0),[zoom,toggle]=useState(false);
- const mug=p.type==="Mugs";
- const back=angle>90&&angle<270;
+export function Viewer({children}:{children:ReactNode}){
+ const [zoom,toggle]=useState(false);
  return <div className="modal-art viewer">
- <button className="viewbox" aria-label="Toggle zoom" onClick={()=>toggle(!zoom)} onPointerMove={e=>{const b=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty("--focus",((e.clientX-b.left)/b.width*100)+"% "+((e.clientY-b.top)/b.height*100)+"%")}}>
- <div className="lens" style={{transform:zoom?"scale(1.9)":""}}>
- {angle!==0&&angle!==360&&<div className={"solid "+(mug?"cup":"")} style={{background:p.color,opacity:Math.abs(Math.sin(angle*Math.PI/180))}}/>}
- <div className="spin" style={{transform:"rotateY("+angle+"deg)"}}>{back?<img className="rear" src={src(p)} alt="Illustrative back" style={{filter:p.color==="#ffffff"?"brightness(0) invert(1) drop-shadow(0 3px 5px #071a4722)":p.id===15?"brightness(.65) saturate(.7) blur(2px)":"brightness(0.12)"}}/>:children}</div></div></button>
- <div className="spinbar">{p.id<18&&<label>{angle}°<input aria-label="Rotate mockup" type="range" min="0" max="360" step="5" value={angle} onChange={e=>turn(+e.target.value)}/></label>}<button onClick={()=>toggle(!zoom)}>{zoom?"Reset":"Zoom +"}</button></div>
- {angle>0&&angle<360&&<small>Illustrated sides and back</small>}</div>
+  <button className="viewbox" aria-label="Toggle zoom" aria-pressed={zoom} onClick={()=>toggle(!zoom)} onPointerMove={e=>{
+   const b=e.currentTarget.getBoundingClientRect();
+   e.currentTarget.style.setProperty("--focus",((e.clientX-b.left)/b.width*100)+"% "+((e.clientY-b.top)/b.height*100)+"%");
+  }}>
+   <div className="lens" style={{transform:zoom?"scale(1.9)":""}}>{children}</div>
+  </button>
+  <div className="zoom-controls"><button onClick={()=>toggle(!zoom)}>{zoom?"Reset":"Zoom +"}</button></div>
+ </div>
 }
