@@ -72,7 +72,7 @@ export function Club({club:c,open,save}:{club:State,open:Open,favorites:number[]
  useEffect(()=>{if(tab>=0)ref.current?.showModal();else ref.current?.close()},[tab]);
  function close(){set(-1);if(["challenge","wishlist","paid"].some(k=>params.has(k))){history.replaceState(null,"",location.pathname+location.search);update(new URLSearchParams())}}
  function show(p:Product){close();open(p)}
- const ids=Array.from(new Set((params.get("wishlist")||"").split(",").map(Number))).filter(n=>get(n)&&(n!==20||c.unlocked));
+ const ids=Array.from(new Set((params.get("wishlist")||"").split(",").map(Number))).filter(n=>get(n)&&n!==20);
  const title=tabs[tab]|| (tab===6?"Shared wishlist":"Back from Stripe");
  return <>
  <nav className="clubbar" aria-label="Explore Brainrot Supply">{tabs.map((t,i)=>{const Icon=icons[i];return <button key={t} onClick={()=>set(i)}><Icon size={17}/>{t}{i===5&&<b>{c.unlocked?"✓":Math.min(c.keys.length,3)+"/3"}</b>}</button>})}</nav>
@@ -88,7 +88,7 @@ export function Club({club:c,open,save}:{club:State,open:Open,favorites:number[]
   <div className="found" aria-label={Math.min(c.keys.length,3)+" of 3 found"}>{[0,1,2].map(i=><span key={i} data-found={i<c.keys.length}>{i<c.keys.length?"★":"?"}</span>)}</div>
   {c.unlocked&&<Pick id={20} open={show}/>}
  </>}
- {tab===6&&<>{ids.length?<button className="pill" onClick={()=>{save(ids);close()}}>Save all {ids.length} to my favorites</button>:<p>No available products in this list.</p>}{params.get("wishlist")?.split(",").includes("20")&&!c.unlocked&&<p>A secret tee is hidden. Find three Easter eggs first.</p>}{ids.map(id=><Pick key={id} id={id} open={show}/>)}</>}
+ {tab===6&&<>{ids.length?<button className="pill" onClick={()=>{save(ids);close()}}>Save all {ids.length} to my favorites</button>:<p>No available products in this list.</p>}{ids.map(id=><Pick key={id} id={id} open={show}/>)}</>}
  {tab===7&&<p>Check your Stripe receipt for payment confirmation. Your bag is still here if you need it.</p>}
  </div></dialog></>
 }
@@ -103,17 +103,42 @@ const questions=[
  ["What’s for breakfast?","Toast","Iced coffee","The comments section"],
  ["Your group chat goes quiet.","Enjoy the peace","Send a sticker","Drop 38 reels"],
  ["The Wi-Fi goes out.","Go outside","Restart the router","Start narrating my own feed"],
+ ["Your friend sends a three-minute voice note. You…","Listen at normal speed","Play it at 2×","Ask for a highlights reel"],
+ ["You see a raccoon washing a grape. What’s your first thought?","Cute","My group chat needs this","He’s the CEO of produce"],
+ ["Your camera roll is mostly…","Photos I took","Screenshots I forgot about","Reaction images sorted by emotional damage"],
+ ["Someone says ‘let him cook.’ You look for…","A stove","The rest of the story","A fire extinguisher and the popcorn emoji"],
+ ["You walk into a room and forget why. What happened?","I got distracted","My brain is buffering","The side quest expired"],
+ ["A song comes on that you know by heart. How much can you sing?","The whole thing","Just the chorus","Exactly nine seconds and a sound effect"],
+ ["Your friend trips and lands perfectly on a bench. You say…","You okay?","Smooth recovery","Bro skipped the cutscene"],
+ ["You get eight hours of sleep. How do you feel?","Rested","Surprised","Like I missed three seasons of group chat lore"],
  ["Pick your final boss.","Monday","Screen time report","A video with no subway footage"]
 ];
 function Quiz({open,challenge}:{open:Open,challenge:string|null}){
  const [answers,set]=useState<number[]>([]);
- const n=answers.length,score=Math.round(answers.reduce((a,b)=>a+b,0)*100/14);
+ const [started,start]=useState(false);
+ const n=answers.length,total=questions.length;
+ const score=Math.round(answers.reduce((a,b)=>a+b,0)*100/(total*2));
  const rank=score<25?0:score<55?1:score<80?2:3;
- return <>{challenge&&Number(challenge)>=0&&Number(challenge)<=100&&<p>Your friend scored {Number(challenge)}%. Can you beat it?</p>}
- {n<7?<><progress max={7} value={n+1}/><small>QUESTION {n+1} / 7</small><h3>{questions[n][0]}</h3>{questions[n].slice(1).map((a,i)=><button className="answer" key={a} onClick={()=>set([...answers,i])}>{a}<ArrowUpRight size={18}/></button>)}</>:<>
+ const friend=challenge && /^([0-9]{1,2}|100)$/.test(challenge) ? Number(challenge) : null;
+ if(!started)return <>
+  <p>Pick the answer that sounds most like you for each of {total} questions. There’s no timer and no wrong answer.</p>
+  <p>Each pick adds 0, 1 or 2 points. We turn your total into a percentage, give you a rank and match you with merch. Higher scores mean more brainrot.</p>
+  {friend!==null&&<p>Your friend scored {friend}%. Can you beat it?</p>}
+  <button className="pill" onClick={()=>start(true)}>Start quiz <ArrowUpRight size={18}/></button>
+ </>;
+ if(n<total)return <>
+  <progress aria-label="Quiz progress" max={total} value={n+1}/>
+  <div aria-live="polite" aria-atomic="true"><small>QUESTION {n+1} / {total}</small><h3>{questions[n][0]}</h3></div>
+  {[0,1,2].map(position=>{
+   const points=(position+n)%3;
+   return <button className="answer" key={position} onClick={()=>set([...answers,points])}>{questions[n][points+1]}<ArrowUpRight size={18}/></button>
+  })}
+ </>;
+ return <>
+ {friend!==null&&<p>Your friend scored {friend}%.</p>}
  <div className="score">{score}%</div><h3>{["Grass toucher","Casual scroller","Group chat MVP","Chronically online"][rank]}</h3>
  <p>{["You still recognize trees without a location tag.","Your feed and your sleep schedule are on speaking terms.","Your friends have muted you out of love.","Your screen time report needs a second screen."][rank]}</p>
- <Pick id={[16,7,14,1][rank]} open={open}/><Share label="Challenge a friend" hash={"challenge="+score}/><button className="pill" onClick={()=>set([])}>Retake</button></>}</>
+ <Pick id={[16,7,14,1][rank]} open={open}/><Share label="Challenge a friend" hash={"challenge="+score}/><button className="pill" onClick={()=>set([])}>Retake</button></>
 }
 function Market(){
  const prices=["Mugs","T-shirts","Hoodies"].map(type=>({
