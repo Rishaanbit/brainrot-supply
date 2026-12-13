@@ -13,8 +13,13 @@ export const products: Product[] = [
   {"era":"Gen Z","color":"#000000","bg":"#90e0ef","design":"Daily dose of memes","id":17,"name":"Daily Dose of Memes Tee","meme":"Daily dose of memes","type":"T-shirts","price":28,"mockup":"daily-dose-of-memes-tee.webp"},
   ...[
     [18,"Mystery Tee Box",22,"One random catalog tee · $6 off"],
-    [19,"Italian Brainrot Starter Pack",48,"Tralalero + Tung Tung · $8 off"],
+    [19,"Italian Brainrot Starter Pack",48,"Tung Tung + Tralalero · $8 off"],
     [20,"After Hours Tee",28,"Secret edition"],
     [21,"Animal Duo",48,"Tuff Cat + Capybara · $8 off"]
   ].map(([id,name,price,meme])=>({id:Number(id),name:String(name),price:Number(price),meme:String(meme),era:"Supply special",type:"Specials",color:"#121732",colorName:id===21?"Black + white":"Assorted",bg:"#ffdf80",design:"special",mockup:""}))
 ];
+
+export const duoTees: Partial<Record<number, readonly [number,number]>> = {
+  19: [12,13],
+  21: [14,16],
+};

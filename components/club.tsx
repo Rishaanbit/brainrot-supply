@@ -2,7 +2,7 @@
 import {useState,useEffect,useRef,type ReactNode} from "react";
 import {Brain,ChartNoAxesCombined,Shirt,Landmark,LockKeyhole,X,Skull,ArrowUpRight,Link} from "lucide-react";
 import {asset,linkFor} from "../lib/asset";
-import {products,type Product} from "../lib/goods";
+import {products,duoTees,type Product} from "../lib/goods";
 import {secretCodes} from "./secret-modes";
 import "./club.css";
 
@@ -50,7 +50,7 @@ export function AfterHours(){
  </svg>
 }
 export function Special({id}:{id:number}){
- return <div className={"special s"+id}>{id===18?<div className="mystery">?</div>:(id===19?[12,13]:[14,16]).map(n=><img key={n} alt={get(n).name} src={src(get(n))}/>)}</div>
+ return <div className={"special s"+id}>{id===18?<div className="mystery">?</div>:duoTees[id]?.map(n=><img key={n} alt={get(n).name} src={src(get(n))}/>)}</div>
 }
 export function Share({label,hash}:{label:string,hash:string}){
  const [status,set]=useState("");
