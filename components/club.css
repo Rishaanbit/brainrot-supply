@@ -72,3 +72,4 @@ body:has(dialog.club[open]){overflow:hidden}
 .price-row div{height:12px;border-radius:8px;background:#00b4d8;margin-top:6px}
 .after-hours{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 7px #03045e13)}
 .viewbox[aria-pressed=true]{cursor:zoom-out}
+.exhibit article+article{border-top:1px dashed #b6d8ec;padding-top:4px}

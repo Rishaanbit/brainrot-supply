@@ -165,11 +165,15 @@ const exhibits=[
  ["2020","Among Us","Public trust in the color red collapses."],
  ["2021","Bernie’s mittens","One folding chair appeared at every event imaginable."],
  ["2022","It’s corn!","A vegetable finally got a theme song."],
+ ["2023","Grimace Shake","One sip, a hard cut, and suddenly you’re face down in a parking lot covered in purple goo."],
+ ["2023","Skibidi Toilet","You blinked during a singing toilet video and missed three seasons of lore."],
  ["2023","Girl dinner","Snacks on a plate get a rebrand."],
  ["2024","Moo Deng","A tiny hippo became the internet’s favorite ankle biter."],
+ ["2024","🎶 LOW TAPER FADE","Imagine asking your barber for a haircut and the whole shop starts singing."],
  ["2025","6–7","Two numbers. No consensus on what they mean."],
  ["2026","The Brainrot Supply collection","Our time capsule of tees, mugs and questionable screen time."]
 ];
+const museumYears=Array.from(new Set(exhibits.map(([date])=>date)));
 const graves=[
  ["Planking","Laid to rest in exactly the position it would have wanted."],
  ["Harlem Shake","The beat dropped. It never got back up."],
@@ -182,8 +186,16 @@ function History({dead}:{dead:boolean}){
  useEffect(()=>{const frame=requestAnimationFrame(()=>place(read("flowers",[])));return()=>cancelAnimationFrame(frame)},[]);
  return dead?<>{graves.map(([name,line],i)=><div key={name} className="grave"><Skull/><h3>{name}</h3><p>{line}</p><button className="pill" disabled={flowers.includes(i)} onClick={()=>{place([...flowers,i]);write("flowers",[...flowers,i])}}>{flowers.includes(i)?"🌹 Paid respects":"Press F to pay respects"}</button></div>)}</>:<>
  <p>A year-by-year tour of internet favorites.</p>
- <div className="years">{exhibits.map(([date],i)=><button key={date} aria-pressed={year===i} onClick={()=>set(i)}>{date}</button>)}</div>
- <div className="exhibit"><div className="score">{exhibits[year][0]}</div><h3>{exhibits[year][1]}</h3><p>{exhibits[year][2]}</p><button className="pill" onClick={()=>set((year+1)%exhibits.length)}>Next exhibit →</button></div></>
+ <div className="years">{museumYears.map((date,i)=><button key={date} aria-pressed={year===i} onClick={()=>set(i)}>{date}</button>)}</div>
+ <div className="exhibit">
+  <div className="score">{museumYears[year]}</div>
+  <div aria-live="polite">
+   {exhibits.filter(([date])=>date===museumYears[year]).map(([,name,line])=>(
+    <article key={name}><h3>{name}</h3><p>{line}</p></article>
+   ))}
+  </div>
+  <button className="pill" onClick={()=>set((year+1)%museumYears.length)}>Next year →</button>
+ </div></>
 }
 function Maker(){
  const ref=useRef<HTMLCanvasElement>(null);
