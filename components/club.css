@@ -12,7 +12,7 @@ body:has(dialog.club[open]){overflow:hidden}
 .club h3{font-size:23px;line-height:1.2;margin:12px 0 18px}
 .club p,.reviews p{font-size:15px;line-height:1.55;margin:12px 0;overflow-wrap:anywhere}
 .club progress{width:100%;height:14px;accent-color:#0077b6;margin:12px 0}
-.answer,.pick,.grave,.exhibit{padding:16px;background:white;border:1px solid #c5dfed;border-radius:16px;width:100%;margin:10px 0;justify-content:space-between;text-align:left;font-weight:600}
+.answer,.pick,.grave{padding:16px;background:white;border:1px solid #c5dfed;border-radius:16px;width:100%;margin:10px 0;justify-content:space-between;text-align:left;font-weight:600}
 .pick strong{flex:1}
 .pick span{width:78px;height:78px;overflow:hidden;border-radius:12px;background:#caf0f8;flex-shrink:0}
 .pick span>img{width:100%;height:100%;object-fit:contain}
@@ -72,4 +72,56 @@ body:has(dialog.club[open]){overflow:hidden}
 .price-row div{height:12px;border-radius:8px;background:#00b4d8;margin-top:6px}
 .after-hours{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 7px #03045e13)}
 .viewbox[aria-pressed=true]{cursor:zoom-out}
-.exhibit article+article{border-top:1px dashed #b6d8ec;padding-top:4px}
+
+/* Museum */
+.club.museum{width:min(800px,95vw);max-height:95dvh;overflow:auto}
+.museum .inside{padding:clamp(16px,3vw,30px)}
+.museum .inside>small{margin:0 0 4px}
+.museum h2{margin:0 0 18px;font-size:32px}
+.museum .years{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+.museum .years button{padding:0;min-height:38px;font-size:14px}
+.year-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:18px 0}
+.year-controls strong{color:#0077b6;font:800 36px/1 var(--font-heading);letter-spacing:-.05em}
+.year-controls em{font:700 14px/1 var(--font-body);letter-spacing:0}
+.year-controls .pill{margin:0;padding:9px 16px;min-height:40px;font-size:14px}
+.exhibit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.exhibit article{padding:20px;border-radius:18px;background:#d6f4fc}
+.exhibit article+article{background:#ffedb9}
+.exhibit article:only-child{grid-column:1/-1}
+.exhibit h3{font:800 23px/1.12 var(--font-body);margin:0;letter-spacing:-.035em}
+.exhibit a{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.exhibit a:hover{text-decoration:underline}
+.exhibit a svg{flex:none}
+.exhibit p{margin:10px 0 0;line-height:1.42}
+@media(max-width:640px){
+ .museum .years{grid-template-columns:repeat(6,1fr);gap:5px}
+ .museum .years button{font-size:13px;min-height:36px}
+ .museum h2{font-size:26px;margin-bottom:14px}
+ .year-controls{margin:12px 0}
+ .year-controls strong{font-size:26px}
+ .year-controls em{font-size:12px}
+ .year-controls .pill{font-size:13px;padding:6px 11px}
+ .exhibit{grid-template-columns:1fr;gap:8px}
+ .exhibit article{padding:14px}
+ .exhibit h3{font-size:20px}
+ .exhibit p{margin-top:5px;font-size:14px}
+}
+@media(max-height:650px){
+ .museum .inside{padding:12px 16px}
+ .museum .inside>small{display:none}
+ .museum h2{font-size:24px;line-height:38px;margin-bottom:6px}
+ .museum .quit{top:0}
+ .year-controls{margin:8px 0}
+ .year-controls strong{font-size:24px}
+ .year-controls .pill,.museum .years button{min-height:32px;padding-block:4px}
+ .exhibit article{padding:12px}
+ .exhibit h3{font-size:18px}
+ .exhibit p{font-size:14px;line-height:1.35;margin-top:4px}
+}
+@media(max-height:450px) and (min-width:500px){
+ .museum .inside{padding:10px 14px}
+ .museum .years{grid-template-columns:repeat(9,1fr);gap:4px}
+ .museum .years button{min-height:28px;font-size:12px}
+ .exhibit{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .exhibit p{font-size:13px}
+}

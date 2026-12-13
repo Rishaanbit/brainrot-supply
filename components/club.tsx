@@ -4,6 +4,7 @@ import {Brain,ChartNoAxesCombined,Shirt,Landmark,LockKeyhole,X,Skull,ArrowUpRigh
 import {asset,linkFor} from "../lib/asset";
 import {products,type Product} from "../lib/goods";
 import {secretCodes} from "./secret-modes";
+import {museum} from "../lib/museum";
 import "./club.css";
 
 function read<T,>(key:string,initial:T):T{try{return JSON.parse(localStorage.getItem(key)||"null")??initial}catch{return initial}}
@@ -76,7 +77,7 @@ export function Club({club:c,open,save}:{club:State,open:Open,favorites:number[]
  const title=tabs[tab]|| (tab===6?"Shared wishlist":"Back from Stripe");
  return <>
  <nav className="clubbar" aria-label="Explore Brainrot Supply">{tabs.map((t,i)=>{const Icon=icons[i];return <button key={t} onClick={()=>set(i)}><Icon size={17}/>{t}{i===5&&<b>{c.unlocked?"✓":Math.min(c.keys.length,3)+"/3"}</b>}</button>})}</nav>
- <dialog className="club" aria-label={title} ref={ref} onCancel={close} onClick={e=>{if(e.target===ref.current)close()}}>
+ <dialog className={tab===3?"club museum":"club"} aria-label={title} ref={ref} onCancel={close} onClick={e=>{if(e.target===ref.current)close()}}>
  <div key={tab} className="inside"><button aria-label="Close" className="quit" onClick={close}><X/></button>
  <small>BRAINROT SUPPLY / CLUB</small><h2>{title}</h2>
  {tab===0&&<Quiz open={show} challenge={params.get("challenge")}/>}
@@ -151,29 +152,6 @@ function Market(){
   <div aria-hidden="true" style={{width:price/max*100+"%"}}/>
  </div>)}</>
 }
-const exhibits=[
- ["2010","Double Rainbow","One man looked up. The whole internet looked up with him."],
- ["2011","Nyan Cat","A pastry cat flew through space and took the replay button with it."],
- ["2012","Grumpy Cat","The face of every Monday morning."],
- ["2013","Doge","Such captions. Very font. Wow."],
- ["2014","Kermit sipping tea","A masterclass in minding everyone else’s business."],
- ["2015","The Dress","Friendships survived. Color theory barely did."],
- ["2016","Damn Daniel","White sneakers got their own catchphrase."],
- ["2017","Distracted Boyfriend","Three people, infinite bad decisions."],
- ["2018","Is this a pigeon?","A butterfly gets wildly misidentified."],
- ["2019","Woman yelling at a cat","Two unrelated photos become one very tense dinner."],
- ["2020","Among Us","Public trust in the color red collapses."],
- ["2021","Bernie’s mittens","One folding chair appeared at every event imaginable."],
- ["2022","It’s corn!","A vegetable finally got a theme song."],
- ["2023","Grimace Shake","One sip, a hard cut, and suddenly you’re face down in a parking lot covered in purple goo."],
- ["2023","Skibidi Toilet","You blinked during a singing toilet video and missed three seasons of lore."],
- ["2023","Girl dinner","Snacks on a plate get a rebrand."],
- ["2024","Moo Deng","A tiny hippo became the internet’s favorite ankle biter."],
- ["2024","🎶 LOW TAPER FADE","Imagine asking your barber for a haircut and the whole shop starts singing."],
- ["2025","6–7","Two numbers. No consensus on what they mean."],
- ["2026","The Brainrot Supply collection","Our time capsule of tees, mugs and questionable screen time."]
-];
-const museumYears=Array.from(new Set(exhibits.map(([date])=>date)));
 const graves=[
  ["Planking","Laid to rest in exactly the position it would have wanted."],
  ["Harlem Shake","The beat dropped. It never got back up."],
@@ -185,16 +163,21 @@ function History({dead}:{dead:boolean}){
  const [flowers,place]=useState<number[]>([]);
  useEffect(()=>{const frame=requestAnimationFrame(()=>place(read("flowers",[])));return()=>cancelAnimationFrame(frame)},[]);
  return dead?<>{graves.map(([name,line],i)=><div key={name} className="grave"><Skull/><h3>{name}</h3><p>{line}</p><button className="pill" disabled={flowers.includes(i)} onClick={()=>{place([...flowers,i]);write("flowers",[...flowers,i])}}>{flowers.includes(i)?"🌹 Paid respects":"Press F to pay respects"}</button></div>)}</>:<>
- <p>A year-by-year tour of internet favorites.</p>
- <div className="years">{museumYears.map((date,i)=><button key={date} aria-pressed={year===i} onClick={()=>set(i)}>{date}</button>)}</div>
- <div className="exhibit">
-  <div className="score">{museumYears[year]}</div>
-  <div aria-live="polite">
-   {exhibits.filter(([date])=>date===museumYears[year]).map(([,name,line])=>(
-    <article key={name}><h3>{name}</h3><p>{line}</p></article>
-   ))}
-  </div>
-  <button className="pill" onClick={()=>set((year+1)%museumYears.length)}>Next year →</button>
+ <div className="years" role="group" aria-label="Exhibit year">
+  {museum.map(([date],i)=><button key={date} aria-pressed={year===i} onClick={()=>set(i)}>{date}</button>)}
+ </div>
+ <div className="year-controls">
+  <button className="pill" aria-label="Previous year" onClick={()=>set((year+museum.length-1)%museum.length)}>← Prev</button>
+  <strong>{museum[year][0]}{museum[year][0]===2026 && <em> so far</em>}</strong>
+  <button className="pill" aria-label="Next year" onClick={()=>set((year+1)%museum.length)}>Next →</button>
+ </div>
+ <div className="exhibit" aria-live="polite" aria-atomic="true">
+  {[museum[year][1],museum[year][2]].map(entry=>entry&&(
+   <article key={entry[0]}>
+    <h3><a href={entry[2]} target="_blank" rel="noopener noreferrer" aria-label={entry[0]+" source (opens in a new tab)"}>{entry[0]} <ArrowUpRight size={17} aria-hidden="true"/></a></h3>
+    <p>{entry[1]}</p>
+   </article>
+  ))}
  </div></>
 }
 function Maker(){
