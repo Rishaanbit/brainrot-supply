@@ -53,16 +53,21 @@ export function useScrollReveal(scope: RefObject<HTMLElement | null>, contentKey
       ) return;
 
       try {
-        const animation = card.animate(
+        const tilt = card.getBoundingClientRect().left < window.innerWidth / 3 ? -1 : 1;
+        // Keep the hit targets still while the merchandise springs into view.
+        const art = card.querySelector(".art-button > *") ?? card;
+        const animation = art.animate(
           [
-            { opacity: 0, transform: "translateY(32px) scale(.97) rotate(-.6deg)" },
+            { opacity: 0, transform: `translateY(80px) scale(.74) rotate(${tilt*7}deg)`, easing:"cubic-bezier(.18,.65,.25,1)" },
+            { opacity: 1, offset:.62, transform: `translateY(-9px) scale(1.025) rotate(${-tilt*1.5}deg)`, easing:"ease-in-out" },
+            { opacity: 1, offset:.84, transform: "translateY(3px) scale(.99)", easing:"ease-out" },
             { opacity: 1, transform: "translateY(0) scale(1) rotate(0deg)" },
           ],
-          { duration: 600, delay, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "both" },
+          { duration: 640, delay, easing: "linear", fill: "both" },
         );
         animations.set(card, animation);
         animation.onfinish = () => {
-          // Release the transform so card hover styles work after the reveal.
+          // Release the transform after the reveal.
           cancelAnimation(card);
         };
       } catch {

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Dice5, SlidersHorizontal, ArrowRight, ArrowUp, ArrowUpRight, Search, ShoppingBag, X, Plus, Minus, Heart, ChevronDown, Check, ImageIcon, Link, MessageCircle } from "lucide-react";
 
+import {celebrateSave,flyToBag,replayBanner} from "../lib/shop-motion";
 import SecretModes, { revealSecret } from "../components/secret-modes";
 import MemeSticker from "../components/meme-sticker";
 import ShopHeroArt from "../components/shop-hero-art";
@@ -96,7 +97,7 @@ export default function Home() {
   async function shareProduct() { if (!selected || selected.id===20) return; const url = linkFor("product=" + selected.id); if(url.startsWith("#")){setShareFallback(url);return;} try { await navigator.clipboard.writeText(url); notify("Product link copied."); } catch { setShareFallback(url); } }
   function randomProduct() { openProduct(products[Math.floor(Math.random() * 11)]); }
   function resetFilters() { setSearch(""); setCategory("All goods"); setMeme("All memes"); setOnlyFavorites(false); setSort("Default order"); }
-  function add() { if (!selected) return; setCart(current => { const found = current.find(x => x.product === selected.id && x.size === size); return found ? current.map(x => x === found ? { ...x, quantity: Math.min(20, x.quantity + quantity) } : x) : [...current, { product: selected.id, size, quantity }]; }); notify("Added to bag."); closeProduct(); }
+  function add() { if (!selected) return; setCart(current => { const found = current.find(x => x.product === selected.id && x.size === size); return found ? current.map(x => x === found ? { ...x, quantity: Math.min(20, x.quantity + quantity) } : x) : [...current, { product: selected.id, size, quantity }]; }); notify("Added to bag."); flyToBag(); closeProduct(); }
   function changeQuantity(index: number, delta: number) { setCart(current => current.map((x, i) => i === index ? { ...x, quantity: Math.min(20, x.quantity + delta) } : x).filter(x => x.quantity > 0)); }
   function shop(newCategory = "All goods", newMeme = "All memes") { setCategory(newCategory); setMeme(newMeme); setOnlyFavorites(false); setSearch(""); document.getElementById("catalog")?.scrollIntoView({ behavior: scrollBehavior() }); }
   const visible = products.filter(p => (p.id!==20||club.unlocked) && (category === "All goods" || p.type === category) && (meme === "All memes" || p.meme === meme) && (!onlyFavorites || favorites.includes(p.id)) && `${p.name} ${p.meme} ${p.era} ${p.design === "67" ? "67 6–7" : ""}`.toLowerCase().includes(search.toLowerCase())).sort((a,b) => sort === "Price: low to high" ? a.price-b.price : sort === "Price: high to low" ? b.price-a.price : placement(a.id)-placement(b.id));
@@ -107,7 +108,7 @@ export default function Home() {
   const filtering = category !== "All goods" || meme !== "All memes" || !!search || onlyFavorites || sort !== "Default order";
   useScrollReveal(shopRef, `${category}|${meme}|${sort}|${search}|${onlyFavorites}|${visible.map(p => p.id).join(",")}`);
 
-  function renderProduct(p: Product) { return <article className="product-card" key={p.id}><div className="product-image" style={{ background: p.bg }}><button className={`favorite ${favorites.includes(p.id) ? "is-saved" : ""}`} aria-label={`${favorites.includes(p.id) ? "Unsave" : "Save"} ${p.name}`} aria-pressed={favorites.includes(p.id)} onClick={() => setFavorites(f => f.includes(p.id) ? f.filter(x => x !== p.id) : [...f,p.id])}><Heart size={18} fill={favorites.includes(p.id) ? "currentColor" : "none"}/></button><button className="art-button" onClick={() => openProduct(p)} aria-label={`View ${p.name}`}><ProductImage product={p}/></button><button className="quick-add" aria-label={`Choose options for ${p.name}`} onClick={() => openProduct(p)}><Plus size={21}/></button><span className="product-color" style={{ background:p.color }}/></div><div className="product-meta"><button className="product-name" onClick={() => openProduct(p)}>{p.name}</button><span>{money(p.price)}</span></div></article>; }
+  function renderProduct(p: Product) { return <article className="product-card" key={p.id}><div className="product-image" style={{ background: p.bg }}><button className={`favorite ${favorites.includes(p.id) ? "is-saved" : ""}`} aria-label={`${favorites.includes(p.id) ? "Unsave" : "Save"} ${p.name}`} aria-pressed={favorites.includes(p.id)} onClick={event => {if (!favorites.includes(p.id)) celebrateSave(event.currentTarget); setFavorites(f => f.includes(p.id) ? f.filter(x => x !== p.id) : [...f,p.id]);}}><Heart size={18} fill={favorites.includes(p.id) ? "currentColor" : "none"}/></button><button className="art-button" onClick={() => openProduct(p)} aria-label={`View ${p.name}`}><ProductImage product={p}/></button><button className="quick-add" aria-label={`Choose options for ${p.name}`} onClick={() => openProduct(p)}><Plus size={21}/></button><span className="product-color" style={{ background:p.color }}/></div><div className="product-meta"><button className="product-name" onClick={() => openProduct(p)}>{p.name}</button><span>{money(p.price)}</span></div></article>; }
   return <>
     <SecretModes/>
     <div className="scroll-progress" aria-hidden="true"><div ref={progressRef}/></div>
@@ -118,9 +119,10 @@ export default function Home() {
     </header>
     <main>
       <section ref={shopRef} id="shop" className="shop section-pad">
-        <div className="section-heading shop-intro">
+        <div className="section-heading shop-intro comic-play">
+          <div aria-hidden="true" className="comic-rays"/>
           <h1>Internet <span className="ink-word">memes<svg aria-hidden="true" viewBox="0 0 230 14" preserveAspectRatio="none"><path d="M3 11Q98 -2 227 6M42 12Q106 6 179 9" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg></span><br/> on shirts, hoodies,<br/> and mugs</h1>
-          <div className="shop-doodle"><ShopHeroArt/></div>
+          <div className="shop-doodle"><ShopHeroArt/><button className="replay-banner" aria-label="Replay cat animation" onClick={event=>replayBanner(event.currentTarget)}/></div>
           <svg className="spark-doodles" viewBox="0 0 80 70" aria-hidden="true"><path d="M27 3Q31 32 51 34Q30 37 27 64Q24 37 3 34Q23 31 27 3Z" fill="#ffda6d"/><path d="M63 7Q65 19 76 22Q65 24 63 36Q60 24 51 22Q60 19 63 7Z" fill="white"/></svg>
           <MemeSticker kind="cat"/><MemeSticker kind="67"/>
         </div>
