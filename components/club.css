@@ -55,7 +55,7 @@ body:has(dialog.club[open]){overflow:hidden}
 .clubbar svg{width:21px;height:21px;stroke-width:2.2;transform:rotate(-8deg)}
 .clubbar b{font-size:11px;padding:2px 5px;background:#fff9;border-radius:12px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
- .clubbar button:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 4px #071a47}
+ .clubbar button:hover{transform:translateY(-2px);box-shadow:0 3px #071a4726}
 }
 @media(max-width:960px){
  .clubbar{grid-template-columns:repeat(3,1fr);gap:8px}

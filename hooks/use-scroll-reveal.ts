@@ -53,21 +53,16 @@ export function useScrollReveal(scope: RefObject<HTMLElement | null>, contentKey
       ) return;
 
       try {
-        const tilt = card.getBoundingClientRect().left < window.innerWidth / 3 ? -1 : 1;
-        // Keep the hit targets still while the merchandise springs into view.
-        const art = card.querySelector(".art-button > *") ?? card;
-        const animation = art.animate(
+        const animation = card.animate(
           [
-            { opacity: 0, transform: `translateY(80px) scale(.74) rotate(${tilt*7}deg)`, easing:"cubic-bezier(.18,.65,.25,1)" },
-            { opacity: 1, offset:.62, transform: `translateY(-9px) scale(1.025) rotate(${-tilt*1.5}deg)`, easing:"ease-in-out" },
-            { opacity: 1, offset:.84, transform: "translateY(3px) scale(.99)", easing:"ease-out" },
-            { opacity: 1, transform: "translateY(0) scale(1) rotate(0deg)" },
+            { opacity: 0, transform: "translateY(12px)" },
+            { opacity: 1, transform: "translateY(0)" },
           ],
-          { duration: 640, delay, easing: "linear", fill: "both" },
+          { duration: 390, delay, easing: "cubic-bezier(.2, .75, .25, 1)", fill: "both" },
         );
         animations.set(card, animation);
         animation.onfinish = () => {
-          // Release the transform after the reveal.
+          // Release the transform so card hover styles work after the reveal.
           cancelAnimation(card);
         };
       } catch {
@@ -119,7 +114,7 @@ export function useScrollReveal(scope: RefObject<HTMLElement | null>, contentKey
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
 
         arriving.forEach((entry, index) => {
-          reveal(entry.target as HTMLElement, true, Math.min(index * 65, 195));
+          reveal(entry.target as HTMLElement, true, Math.min(index * 40, 80));
         });
         for (const entry of entries) {
           const card = entry.target as HTMLElement;
@@ -129,19 +124,18 @@ export function useScrollReveal(scope: RefObject<HTMLElement | null>, contentKey
 
       for (const card of cards) {
         if (revealed.current.has(card)) continue;
-        if (card.contains(document.activeElement)) {
+        // Leave the initial viewport ready to use, even while images load.
+        if (card.contains(document.activeElement) || card.getBoundingClientRect().top < window.innerHeight) {
           reveal(card);
           continue;
         }
         pending.add(card);
         observer.observe(card);
-        if (card.getBoundingClientRect().top >= window.innerHeight) {
-          hidden.set(card, {
-            value: card.style.getPropertyValue("opacity"),
-            priority: card.style.getPropertyPriority("opacity"),
-          });
-          card.style.opacity = "0";
-        }
+        hidden.set(card, {
+          value: card.style.getPropertyValue("opacity"),
+          priority: card.style.getPropertyPriority("opacity"),
+        });
+        card.style.opacity = "0";
       }
     }
 
